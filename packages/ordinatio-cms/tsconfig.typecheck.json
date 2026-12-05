@@ -1,0 +1,16 @@
+{
+  // Scoped for Task #82's publisher contract — see vitest.config.ts's
+  // typecheck comment for the full whole-program-typecheck rationale.
+  //
+  // FOOTGUN: vitest's typecheck.enabled is set package-wide (any *.test-d.ts
+  // anywhere in this package is picked up by its default include glob), but
+  // this tsconfig's own "include" below only covers src/publisher. Adding a
+  // *.test-d.ts file OUTSIDE src/publisher will hit a confusing tsc error
+  // ("file not listed within the file list of project") instead of being
+  // typechecked or cleanly skipped. If that happens: widen "include" below
+  // to cover the new file's real path — do NOT widen it to the whole
+  // package (src/**/*.ts) until the pre-existing SectionCategory errors in
+  // feature-sections.ts/custom-sections.ts are fixed (state.md, 2026-08-06).
+  "extends": "./tsconfig.json",
+  "include": ["src/publisher/**/*.ts"]
+}

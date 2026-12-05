@@ -1,6 +1,6 @@
 # Ordinatio
 
-**Enterprise Execution Infrastructure** — 11 modular packages for building deterministic, auditable, agent-native business systems.
+**Enterprise Execution Infrastructure** — 12 modular packages for building deterministic, auditable, agent-native business systems.
 
 ```bash
 npm install @ordinatio/domus
@@ -29,8 +29,9 @@ One execution language across the whole system. Jobs, automations, and agents al
 | [`@ordinatio/security`](./packages/ordinatio-security) | 5-layer Security Control Plane | 500 |
 | [`@ordinatio/jobs`](./packages/ordinatio-jobs) | Unified execution engine + DAG automations | 504 |
 | [`@ordinatio/agent`](./packages/ordinatio-agent) | LLM-agnostic agent framework | 203 |
+| [`@ordinatio/cms`](./packages/ordinatio-cms) | Content engine, page renderer and editor API, themes | 2,882 |
 
-**Total: 3,859 tests across 11 packages.**
+**Total: 6,741 tests across 12 packages.**
 
 ## Quick Start
 

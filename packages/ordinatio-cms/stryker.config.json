@@ -1,0 +1,62 @@
+{
+  "$schema": "https://stryker-mutator.io/schemas/stryker-schema.json#",
+  "packageManager": "pnpm",
+  "plugins": [
+    "@stryker-mutator/vitest-runner",
+    "@stryker-mutator/typescript-checker"
+  ],
+  "reporters": [
+    "html",
+    "clear-text",
+    "progress",
+    "json"
+  ],
+  "testRunner": "vitest",
+  "vitest": {
+    "configFile": "vitest.stryker.config.ts"
+  },
+  "coverageAnalysis": "perTest",
+  "checkers": [
+    "typescript"
+  ],
+  "typescriptChecker": {
+    "prioritizePerformanceOverAccuracy": true
+  },
+  "tsconfigFile": "tsconfig.stryker.json",
+  "mutate": [
+    "src/api/*.ts",
+    "!src/api/*.test.ts",
+    "!src/api/*test-host.ts",
+    "!src/api/*test-support.ts",
+    "src/ai/identity.ts",
+    "src/artifacts/artifact-renderer.ts",
+    "src/dependencies/dependency-scanner.ts",
+    "src/errors.ts",
+    "src/features.ts",
+    "src/feeds/feed-generator.ts",
+    "src/schema/schema-validation.ts",
+    "src/templates/sections/duo-images/parallax.ts",
+    "src/templates/sections/product-grid/layout.ts",
+    "src/templates/sections/shared/line-reveal/spec.ts",
+    "src/templates/sections/showroom-banner/choreography.ts",
+    "src/verification/state-machine.ts"
+  ],
+  "thresholds": {
+    "high": 85,
+    "low": 75,
+    "break": 75
+  },
+  "incremental": true,
+  "incrementalFile": ".stryker-tmp/incremental.json",
+  "htmlReporter": {
+    "fileName": ".stryker-tmp/reports/mutation.html"
+  },
+  "jsonReporter": {
+    "fileName": ".stryker-tmp/reports/mutation.json"
+  },
+  "tempDirName": ".stryker-tmp/sandbox",
+  "cleanTempDir": "always",
+  "concurrency": 4,
+  "timeoutMS": 10000,
+  "timeoutFactor": 2.0
+}
